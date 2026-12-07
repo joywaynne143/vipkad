@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var selection = { plan: "standard", tier: "standard", billing: "yearly", currency: "MYR", early: false };
+  var selection = { plan: "standard", tier: "standard", currency: "MYR" };
 
   function t(key) {
     var code = VipKadLocale.getLang();
@@ -35,16 +35,9 @@
   function readSelection() {
     var params = new URLSearchParams(location.search);
     var currency = VipKadLocale.normalizeCurrency(params.get("currency") || params.get("cur")) || VipKadLocale.getCurrency();
-    var billing = params.get("billing") === "monthly" ? "monthly" : "yearly";
-    var plan = params.get("plan") || "standard";
-    var tier = params.get("tier") || "";
-    var early = params.get("early");
     selection = VipKadCatalog.normalizeSelection({
-      plan: plan,
-      tier: tier,
-      billing: billing,
-      currency: currency,
-      early: early
+      plan: params.get("plan") || "standard",
+      currency: currency
     });
     VipKadLocale.setCurrency(selection.currency);
   }
@@ -54,16 +47,10 @@
   }
 
   function selectPlan(plan) {
-    var next = VipKadCatalog.normalizeSelection({
+    selection = VipKadCatalog.normalizeSelection({
       plan: plan,
-      tier: plan === "early" ? selection.tier : plan,
-      billing: selection.billing,
-      currency: selection.currency,
-      early: plan === "early"
+      currency: selection.currency
     });
-    if (plan === "early" && selection.tier === "starter") next.tier = "starter";
-    if (plan === "early" && selection.tier !== "starter") next.tier = selection.tier === "starter" ? "starter" : "standard";
-    selection = next;
     render();
   }
 
@@ -75,62 +62,22 @@
       card.classList.toggle("is-selected", on);
       card.setAttribute("aria-checked", String(on));
     });
-    document.querySelectorAll(".bill-btn").forEach(function (btn) {
-      btn.setAttribute("aria-pressed", String(btn.dataset.bill === quote.billing));
-    });
-    document.querySelectorAll("[data-tier]").forEach(function (btn) {
-      btn.textContent = t(btn.dataset.tier === "starter" ? "plan_starter" : "plan_standard");
-      btn.setAttribute("aria-pressed", String(btn.dataset.tier === quote.tier));
-    });
 
-    ["starter", "standard"].forEach(function (plan) {
-      var q = VipKadCatalog.quote({ plan: plan, billing: quote.billing, currency: quote.currency });
+    VipKadCatalog.plans().forEach(function (plan) {
+      var q = VipKadCatalog.quote({ plan: plan, currency: quote.currency });
       var price = document.querySelector('[data-price="' + plan + '"]');
-      var per = document.querySelector('[data-per="' + plan + '"]');
+      var term = document.querySelector('[data-term="' + plan + '"]');
       var setup = document.querySelector('[data-setup="' + plan + '"]');
-      if (price) price.textContent = q.recurringText;
-      if (per) per.textContent = VipKadCatalog.label(code, quote.billing === "monthly" ? "per_monthly" : "per_yearly");
-      if (setup) {
-        setup.textContent = VipKadCatalog.label(code, "setup_fee") + " " + q.setupText +
-          (quote.billing === "yearly" ? " · " + VipKadCatalog.label(code, "year_hint") : "");
-      }
+      if (price) price.textContent = q.firstYearText;
+      if (term) term.textContent = VipKadCatalog.label(code, "first_year");
+      if (setup) setup.textContent = VipKadCatalog.label(code, "renewal") + " " + q.renewalText;
     });
-
-    var earlyQuote = VipKadCatalog.quote({
-      plan: "early",
-      tier: quote.early ? quote.tier : "standard",
-      billing: quote.billing,
-      currency: quote.currency,
-      early: true
-    });
-    var earlyPrice = document.querySelector('[data-price="early"]');
-    var earlyPer = document.querySelector('[data-per="early"]');
-    var earlySetup = document.querySelector('[data-setup="early"]');
-    if (earlyPrice) earlyPrice.textContent = earlyQuote.setupText;
-    if (earlyPer) earlyPer.textContent = "";
-    if (earlySetup) {
-      var ongoing = VipKadCatalog.quote({ plan: quote.early ? quote.tier : "standard", billing: quote.billing, currency: quote.currency });
-      earlySetup.textContent = VipKadCatalog.label(code, "setup_fee") + " · " + t("early_then") + " " +
-        VipKadCatalog.label(code, (quote.early ? quote.tier : "standard") === "starter" ? "plan_starter" : "plan_standard") +
-        " " + ongoing.recurringText + VipKadCatalog.label(code, quote.billing === "monthly" ? "per_monthly" : "per_yearly");
-    }
-
-    var tierSwitch = document.getElementById("tier-switch");
-    if (tierSwitch) tierSwitch.hidden = !quote.early;
 
     var lines = document.getElementById("breakdown-lines");
     lines.replaceChildren();
-    addLine(lines, VipKadCatalog.label(code, "setup_fee"), quote.setupText, quote.early ? quote.listSetupText : "");
-    addLine(
-      lines,
-      VipKadCatalog.label(code, quote.billing === "yearly" ? "recurring_yearly" : "recurring_monthly"),
-      quote.recurringText,
-      ""
-    );
-    if (quote.billing === "yearly") {
-      addLine(lines, VipKadCatalog.label(code, "yearly_equiv"), quote.perMonthText + VipKadCatalog.label(code, "per_monthly"), "");
-    }
-    addLine(lines, VipKadCatalog.label(code, "first_invoice"), quote.firstText, "", true);
+    addLine(lines, VipKadCatalog.label(code, "first_invoice"), quote.firstYearText, "", true);
+    addLine(lines, VipKadCatalog.label(code, "yearly_equiv"), quote.perMonthText + VipKadCatalog.label(code, "per_month"), "");
+    addLine(lines, VipKadCatalog.label(code, "renewal"), quote.renewalText, "");
     var note = document.createElement("p");
     note.className = "breakdown-foot";
     note.textContent = VipKadCatalog.label(code, "sst");
@@ -143,8 +90,8 @@
     continueBtn.textContent = link ? t("pay_cta") : t("setup_cta");
     document.getElementById("already-paid").href = VipKadCatalog.setupHref(quote, { paid: true });
 
-    document.getElementById("sticky-total").textContent = quote.setupText + " + " + quote.recurringText;
-    document.getElementById("sticky-sub").textContent = VipKadCatalog.planName(quote, code);
+    document.getElementById("sticky-total").textContent = quote.firstYearText;
+    document.getElementById("sticky-sub").textContent = VipKadCatalog.planName(quote, code) + " · " + VipKadCatalog.label(code, "first_year");
     document.getElementById("sticky-continue").textContent = t("sticky_continue");
     syncUrl();
   }
@@ -173,11 +120,8 @@
     var params = new URLSearchParams({
       lang: VipKadLocale.getLang(),
       currency: selection.currency,
-      billing: selection.billing,
-      plan: selection.early ? "early" : selection.tier,
-      tier: selection.tier
+      plan: selection.plan
     });
-    if (selection.early) params.set("early", "1");
     history.replaceState(null, "", "./order.html?" + params.toString());
   }
 
@@ -200,12 +144,6 @@
       applyCopy();
       render();
     });
-    document.querySelectorAll(".bill-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        selection.billing = btn.dataset.bill === "monthly" ? "monthly" : "yearly";
-        render();
-      });
-    });
     document.querySelectorAll(".plan").forEach(function (card) {
       function choose() { selectPlan(card.dataset.plan); }
       card.addEventListener("click", choose);
@@ -214,14 +152,6 @@
           event.preventDefault();
           choose();
         }
-      });
-    });
-    document.querySelectorAll("[data-tier]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        selection.tier = btn.dataset.tier;
-        selection.early = true;
-        selection.plan = "early";
-        render();
       });
     });
     document.getElementById("continue-order").addEventListener("click", continueOrder);

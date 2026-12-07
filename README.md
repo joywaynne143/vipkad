@@ -5,8 +5,8 @@ Static site for [vipkad.com](https://vipkad.com): an own-brand membership Web Ap
 ## Pages
 
 - `index.html` — landing page, live demo, pricing
-- `order.html` — self-serve plan, billing cycle, and currency, with a price breakdown
-- `setup.html` — shop brief and asset upload. Also the success URL after payment: `setup.html?plan=starter&billing=monthly&currency=MYR&paid=1`
+- `order.html` — self-serve plan and currency, with a first-year and renewal price breakdown
+- `setup.html` — shop brief and asset upload. Also the success URL after payment: `setup.html?plan=starter&currency=MYR&paid=1`
 
 A chat widget on every page answers from the site’s own guide. Complex questions can be left for vipkad管家.
 
@@ -14,12 +14,12 @@ A chat widget on every page answers from the site’s own guide. Complex questio
 
 Edit `vipkad-config.js` only. Do not put API keys or secrets in it — the file is public.
 
-**Stripe Payment Links or HitPay checkouts.** Paste an `https://` URL into `payments.links` for each plan, billing cycle, and currency. Leave a string empty and that choice skips payment and opens the shop brief. A URL may contain `{plan}`, `{tier}`, `{billing}`, `{currency}`, `{lang}`, and `{early}`.
+**Stripe Payment Links or HitPay checkouts.** Paste an `https://` URL into `payments.links` for each plan and currency (`starter`, `standard`, `premium` × `MYR` / `SGD`). Leave a string empty and that choice skips payment and opens the shop brief. A URL may contain `{plan}`, `{currency}`, and `{lang}`.
 
 Point the provider’s success redirect at:
 
 ```text
-https://vipkad.com/setup.html?plan={plan}&tier={tier}&billing={billing}&currency={currency}&lang={lang}&early={early}&paid=1
+https://vipkad.com/setup.html?plan={plan}&currency={currency}&lang={lang}&paid=1
 ```
 
 **Notifications.** `notify.endpoint` defaults to FormSubmit for `hello@vipkad.com`. The first submission sends FormSubmit’s activation email; until that is confirmed, the customer still gets a reference number and can download a JSON backup. Set `notify.mode` to `json` or `form` (multipart, includes the logo file) for your own webhook.

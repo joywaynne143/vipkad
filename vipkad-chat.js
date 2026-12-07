@@ -143,55 +143,40 @@
     var sg = table.SGD;
     if (code === "zh") {
       return [
-        "价钱分马来西亚（令吉）和新加坡（新元），不含 SST / GST。年付大约少付 2 个月。",
+        "价钱分马来西亚（令吉）和新加坡（新元），不含 SST / GST。每个配套第一年一次付清，已包含开通。",
         "",
-        "入门版",
-        "· 马来西亚：开通费 " + my.starter.setup + "，月费 " + my.starter.monthly + "，年费 " + my.starter.yearly,
-        "· 新加坡：开通费 " + sg.starter.setup + "，月费 " + sg.starter.monthly + "，年费 " + sg.starter.yearly,
+        "入门版（适合先试试看）：马来西亚第一年 " + my.starter.firstYear + "，第二年起每年 " + my.starter.renewal + "。新加坡第一年 " + sg.starter.firstYear + "，第二年起每年 " + sg.starter.renewal + "。一个会员级别，最多 200 位会员。",
         "",
-        "标准版（餐厅、咖啡馆、美容美发店最常用）",
-        "· 马来西亚：开通费 " + my.standard.setup + "，月费 " + my.standard.monthly + "，年费 " + my.standard.yearly,
-        "· 新加坡：开通费 " + sg.standard.setup + "，月费 " + sg.standard.monthly + "，年费 " + sg.standard.yearly,
+        "标准版（最常用，餐厅、咖啡馆、美容美发店主推）：马来西亚第一年 " + my.standard.firstYear + "，第二年起每年 " + my.standard.renewal + "。新加坡第一年 " + sg.standard.firstYear + "，第二年起每年 " + sg.standard.renewal + "。可做铜卡 / 黑金卡，最多 1,000 位会员。",
         "",
-        "种子客户（前 3 到 5 家店）",
-        "· 开通费 " + my.earlySetup + " 或 " + sg.earlySetup + "。之后的月费或年费仍按你选的入门版或标准版。",
+        "专业版：马来西亚第一年 " + my.premium.firstYear + "，第二年起每年 " + my.premium.renewal + "。新加坡第一年 " + sg.premium.firstYear + "，第二年起每年 " + sg.premium.renewal + "。会员人数不限，优先排期，当天回复。",
         "",
         "现在就可以自助下单，选完方案直接上传店名、logo 和会员规则。"
       ].join("\n");
     }
     if (code === "ms") {
       return [
-        "Harga ada dalam Ringgit Malaysia dan Dolar Singapura, tidak termasuk SST / GST. Bayaran tahunan jimat lebih kurang 2 bulan.",
+        "Harga ada dalam Ringgit Malaysia dan Dolar Singapura, tidak termasuk SST / GST. Setiap pelan dibayar sekali gus untuk tahun pertama, termasuk pemasangan.",
         "",
-        "Asas",
-        "· Malaysia: caj pemasangan " + my.starter.setup + ", bulanan " + my.starter.monthly + ", tahunan " + my.starter.yearly,
-        "· Singapura: caj pemasangan " + sg.starter.setup + ", bulanan " + sg.starter.monthly + ", tahunan " + sg.starter.yearly,
+        "Asas (sesuai untuk cuba dulu): Malaysia tahun pertama " + my.starter.firstYear + ", kemudian " + my.starter.renewal + " setahun. Singapura tahun pertama " + sg.starter.firstYear + ", kemudian " + sg.starter.renewal + " setahun. Satu peringkat keahlian, sehingga 200 ahli.",
         "",
-        "Standard (paling sesuai untuk restoran, kafe dan salun)",
-        "· Malaysia: caj pemasangan " + my.standard.setup + ", bulanan " + my.standard.monthly + ", tahunan " + my.standard.yearly,
-        "· Singapura: caj pemasangan " + sg.standard.setup + ", bulanan " + sg.standard.monthly + ", tahunan " + sg.standard.yearly,
+        "Standard (paling sesuai untuk restoran, kafe dan salun): Malaysia tahun pertama " + my.standard.firstYear + ", kemudian " + my.standard.renewal + " setahun. Singapura tahun pertama " + sg.standard.firstYear + ", kemudian " + sg.standard.renewal + " setahun. Boleh buat Kad Gangsa / Kad Hitam, sehingga 1,000 ahli.",
         "",
-        "Rakan niaga awal (3–5 kedai pertama)",
-        "· Caj pemasangan " + my.earlySetup + " atau " + sg.earlySetup + ". Yuran bulanan atau tahunan kemudian ikut pelan Asas atau Standard yang anda pilih.",
+        "Premium: Malaysia tahun pertama " + my.premium.firstYear + ", kemudian " + my.premium.renewal + " setahun. Singapura tahun pertama " + sg.premium.firstYear + ", kemudian " + sg.premium.renewal + " setahun. Bilangan ahli tidak terhad, giliran diutamakan, balasan pada hari yang sama.",
         "",
         "Anda boleh pesan sendiri sekarang, kemudian muat naik nama kedai, logo dan peraturan keahlian."
       ].join("\n");
     }
     return [
-      "Prices are in Malaysian Ringgit or Singapore Dollars, and exclude SST / GST. Yearly billing saves about two months.",
+      "Prices are in Malaysian Ringgit or Singapore Dollars, and exclude SST / GST. Each plan is paid in full for the first year, including setup.",
       "",
-      "Starter",
-      "· Malaysia: setup " + my.starter.setup + ", monthly " + my.starter.monthly + ", yearly " + my.starter.yearly,
-      "· Singapore: setup " + sg.starter.setup + ", monthly " + sg.starter.monthly + ", yearly " + sg.starter.yearly,
+      "Starter (to try it first): Malaysia first year " + my.starter.firstYear + ", then " + my.starter.renewal + " a year. Singapore first year " + sg.starter.firstYear + ", then " + sg.starter.renewal + " a year. One membership tier, up to 200 members.",
       "",
-      "Standard (the usual fit for restaurants, cafés and salons)",
-      "· Malaysia: setup " + my.standard.setup + ", monthly " + my.standard.monthly + ", yearly " + my.standard.yearly,
-      "· Singapore: setup " + sg.standard.setup + ", monthly " + sg.standard.monthly + ", yearly " + sg.standard.yearly,
+      "Standard (the usual fit for restaurants, cafés and salons): Malaysia first year " + my.standard.firstYear + ", then " + my.standard.renewal + " a year. Singapore first year " + sg.standard.firstYear + ", then " + sg.standard.renewal + " a year. Bronze / Black Card tiers, up to 1,000 members.",
       "",
-      "Founding early-bird (first 3–5 shops)",
-      "· Setup " + my.earlySetup + " or " + sg.earlySetup + ". The monthly or yearly fee still follows the Starter or Standard plan you choose.",
+      "Premium: Malaysia first year " + my.premium.firstYear + ", then " + my.premium.renewal + " a year. Singapore first year " + sg.premium.firstYear + ", then " + sg.premium.renewal + " a year. Unlimited members, priority go-live and same-day replies.",
       "",
-      "You can order now, then upload the shop name, logo and membership rules."
+      "You can order yourself now, then upload the shop name, logo and membership rules."
     ].join("\n");
   }
 
@@ -207,21 +192,21 @@
         base: "VipKad 是给独立店用的品牌会员网页，不是把客人放进别人的共享平台。餐厅、咖啡馆、马来与清真餐饮、美容美发和零售店都能用。",
         halal: "马来与清真餐饮很适合：顾客页有中文、英语和马来语，客人扫店内 QR 约 30 秒登记，不用下载 App。",
         beauty: "美容美发店通常选标准版：自己的 logo、品牌色、专属网址，以及铜卡 / 黑金卡这类等级。",
-        cafe: "咖啡馆可以先用入门版试跑。如果要专属网址和多等级会员，就选标准版。",
+        cafe: "咖啡馆可以先用入门版试跑。如果要铜卡 / 黑金卡和更多会员名额，就选标准版。",
         retail: "零售店一样不用换收银系统。会员网页独立运作，1 到 3 天可以上线。"
       },
       en: {
         base: "VipKad is an own-brand membership page for independent shops, not a shared platform. It fits restaurants, cafés, Malay and Halal F&B, salons and retail.",
         halal: "Malay and Halal F&B is a natural fit: the guest page is in Chinese, English and Bahasa Melayu, and sign-up is a 30-second in-store QR with no app download.",
         beauty: "Salons usually take Standard: your logo, colours, own web address, and tiers such as Bronze and Black Card.",
-        cafe: "A café can start on Starter. Choose Standard if you want your own web address and more than one membership tier.",
+        cafe: "A café can start on Starter. Choose Standard if you want more than one membership tier and a higher member cap.",
         retail: "Retail shops do not replace the POS either. The membership page runs beside it and can go live in 1–3 days."
       },
       ms: {
         base: "VipKad ialah halaman keahlian jenama sendiri untuk kedai bebas, bukan platform kongsi. Ia sesuai untuk restoran, kafe, F&B Melayu dan Halal, salun dan runcit.",
         halal: "F&B Melayu dan Halal memang sesuai: halaman pelanggan ada Bahasa Melayu, Inggeris dan Cina, daftar imbas QR di kedai dalam kira-kira 30 saat, tanpa muat turun app.",
         beauty: "Salun biasanya pilih Standard: logo, warna, alamat web sendiri, dan peringkat seperti Kad Gangsa / Kad Hitam.",
-        cafe: "Kafe boleh mula dengan pelan Asas. Pilih Standard jika mahu alamat web sendiri dan lebih daripada satu peringkat ahli.",
+        cafe: "Kafe boleh mula dengan pelan Asas. Pilih Standard jika mahu lebih daripada satu peringkat ahli dan had ahli yang lebih tinggi.",
         retail: "Kedai runcit juga tidak perlu tukar POS. Halaman keahlian berjalan berasingan dan boleh naik talian dalam 1–3 hari."
       }
     };
@@ -243,7 +228,14 @@
     var id = message.intent;
     var text = "";
     var actions = [];
-    if (id === "pricing" || id === "early") {
+    if (id === "early") {
+      text = {
+        zh: "种子客户优惠已经结束。现在是三个固定配套，第一年一次付清（含开通）。\n\n" + pricingText(),
+        en: "The founding-customer offer has ended. There are now three plans, each paid in full for the first year, including setup.\n\n" + pricingText(),
+        ms: "Tawaran rakan niaga awal sudah tamat. Kini ada tiga pelan tetap, setiap satu dibayar sekali gus untuk tahun pertama, termasuk pemasangan.\n\n" + pricingText()
+      }[code];
+      actions = [link(ui("act_order"), orderHref())];
+    } else if (id === "pricing") {
       text = pricingText();
       actions = [link(ui("act_order"), orderHref())];
     } else if (id === "how") {
@@ -255,9 +247,9 @@
       actions = [link(ui("act_demo"), demoHref()), link(ui("act_order"), orderHref())];
     } else if (id === "timeline") {
       text = {
-        zh: "一般 1 到 3 天可以在店里扫码使用。我们需要店名、logo、品牌色、积分和奖品规则，以及老板的 WhatsApp。不用换收银系统，也不用等客人下载 App。\n\n种子客户（前 3 到 5 家店）会优先排期。",
-        en: "Most shops can scan in-store within 1–3 days. We need the shop name, logo, brand colour, points and rewards, and the owner’s WhatsApp. You do not replace the POS, and guests do not download an app.\n\nFounding shops (the first 3–5) are scheduled first.",
-        ms: "Kebanyakan kedai boleh imbas di premis dalam 1–3 hari. Kami perlukan nama kedai, logo, warna jenama, peraturan mata dan ganjaran, serta WhatsApp pemilik. Anda tidak tukar POS, dan pelanggan tidak muat turun app.\n\nKedai rakan niaga awal (3–5 yang pertama) diberi giliran dahulu."
+        zh: "一般 1 到 3 天可以在店里扫码使用。我们需要店名、logo、品牌色、积分和奖品规则，以及老板的 WhatsApp。不用换收银系统，也不用等客人下载 App。专业版会优先排期。",
+        en: "Most shops can scan in-store within 1–3 days. We need the shop name, logo, brand colour, points and rewards, and the owner’s WhatsApp. You do not replace the POS, and guests do not download an app. Premium shops are scheduled first.",
+        ms: "Kebanyakan kedai boleh imbas di premis dalam 1–3 hari. Kami perlukan nama kedai, logo, warna jenama, peraturan mata dan ganjaran, serta WhatsApp pemilik. Anda tidak tukar POS, dan pelanggan tidak muat turun app. Kedai Premium diberi giliran dahulu."
       }[code];
       actions = [link(ui("act_setup"), setupHref()), link(ui("act_order"), orderHref())];
     } else if (id === "antifraud") {
@@ -295,9 +287,9 @@
       }[code];
     } else if (id === "brand") {
       text = {
-        zh: "会员页用你的 logo、品牌色和网址，不是套一个公共品牌。标准版可以绑定店铺专属域名，也支持铜卡 / 黑金卡这类等级。下单后上传 logo 和色号，页面上会先看到一张会员卡预览。",
-        en: "The membership page uses your logo, colours and web address, not a generic shared brand. Standard includes your own domain and tiers such as Bronze and Black Card. After you order, upload the logo and hex colour — the setup page shows a live card preview.",
-        ms: "Halaman keahlian guna logo, warna dan alamat web anda, bukan jenama kongsi. Standard termasuk domain sendiri dan peringkat seperti Kad Gangsa dan Kad Hitam. Selepas pesan, muat naik logo dan kod warna — halaman persediaan tunjukkan pratonton kad serta-merta."
+        zh: "会员页用你的 logo、品牌色和网址，不是套一个公共品牌。标准版支持铜卡 / 黑金卡这类等级，也有店铺专属会员网址。下单后上传 logo 和色号，页面上会先看到一张会员卡预览。",
+        en: "The membership page uses your logo, colours and web address, not a generic shared brand. Standard includes tiers such as Bronze and Black Card, and your own membership web address. After you order, upload the logo and hex colour — the setup page shows a live card preview.",
+        ms: "Halaman keahlian guna logo, warna dan alamat web anda, bukan jenama kongsi. Standard termasuk peringkat seperti Kad Gangsa dan Kad Hitam, serta alamat web keahlian kedai anda. Selepas pesan, muat naik logo dan kod warna — halaman persediaan tunjukkan pratonton kad serta-merta."
       }[code];
       actions = [link(ui("act_setup"), setupHref())];
     } else if (id === "usecase") {
@@ -318,9 +310,9 @@
       actions = [link(ui("act_demo"), demoHref()), link(ui("act_order"), orderHref())];
     } else if (id === "order") {
       text = {
-        zh: "可以直接自助下单。先选入门版、标准版或种子客户，再选月付或年付，以及令吉或新元。页面会列出开通费、月费或年费。付款链接接上之前，选完会进入开店资料页，上传 logo 和规则即可。",
-        en: "You can order yourself. Choose Starter, Standard or the founding early-bird, then monthly or yearly, in RM or S$. The page shows the setup fee and the recurring fee. Until a payment link is connected, you continue straight into the shop brief and upload the logo and rules.",
-        ms: "Anda boleh pesan sendiri. Pilih Asas, Standard atau rakan niaga awal, kemudian bulanan atau tahunan, dalam RM atau S$. Halaman tunjukkan caj pemasangan dan yuran berulang. Selagi pautan pembayaran belum disambung, anda terus ke borang maklumat kedai untuk muat naik logo dan peraturan."
+        zh: "可以直接自助下单。先选入门版、标准版或专业版，以及令吉或新元。页面会列出第一年总价（含开通）和第二年续费。付款链接接上之前，选完会进入开店资料页，上传 logo 和规则即可。",
+        en: "You can order yourself. Choose Starter, Standard or Premium, in RM or S$. The page shows the first-year total, including setup, and the renewal from year 2. Until a payment link is connected, you continue straight into the shop brief and upload the logo and rules.",
+        ms: "Anda boleh pesan sendiri. Pilih Asas, Standard atau Premium, dalam RM atau S$. Halaman tunjukkan jumlah tahun pertama, termasuk pemasangan, dan harga pembaharuan dari tahun ke-2. Selagi pautan pembayaran belum disambung, anda terus ke borang maklumat kedai untuk muat naik logo dan peraturan."
       }[code];
       actions = [link(ui("act_order"), orderHref()), link(ui("act_setup"), setupHref())];
     } else if (id === "greeting") {

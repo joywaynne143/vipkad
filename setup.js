@@ -5,7 +5,7 @@
   var MAX_BYTES = 5 * 1024 * 1024;
   var step = 0;
   var paid = false;
-  var selection = { plan: "standard", billing: "yearly", currency: "MYR" };
+  var selection = { plan: "standard", currency: "MYR" };
   var logoFile = null;
   var heroFile = null;
   var logoUrl = "";
@@ -69,10 +69,7 @@
     paid = params.get("paid") === "1" || params.get("paid") === "true" || params.get("paid") === "yes";
     selection = VipKadCatalog.normalizeSelection({
       plan: params.get("plan") || "standard",
-      tier: params.get("tier") || "",
-      billing: params.get("billing") || "yearly",
-      currency: params.get("currency") || params.get("cur") || VipKadLocale.getCurrency(),
-      early: params.get("early")
+      currency: params.get("currency") || params.get("cur") || VipKadLocale.getCurrency()
     });
     VipKadLocale.setCurrency(selection.currency);
   }
@@ -81,21 +78,16 @@
     var quote = VipKadCatalog.quote(selection);
     var code = VipKadLocale.getLang();
     var name = VipKadCatalog.planName(quote, code);
-    if (quote.early) {
-      name += " · " + VipKadCatalog.label(code, quote.tier === "starter" ? "plan_starter" : "plan_standard");
-    }
     document.getElementById("summary-plan").textContent = name;
-    document.getElementById("summary-price").textContent = quote.setupText + " + " + quote.recurringText +
-      VipKadCatalog.label(code, quote.billing === "monthly" ? "per_monthly" : "per_yearly");
+    document.getElementById("summary-price").textContent = quote.firstYearText + " · " +
+      VipKadCatalog.label(code, "first_year") + " · " +
+      VipKadCatalog.label(code, "renewal") + " " + quote.renewalText;
     var status = document.getElementById("summary-status");
     status.textContent = paid ? t("summary_paid") : t("summary_unpaid");
     status.classList.toggle("ok", paid);
     document.getElementById("change-plan").href = VipKadCatalog.orderHref({
       plan: quote.plan,
-      tier: quote.tier,
-      billing: quote.billing,
-      currency: quote.currency,
-      early: quote.early
+      currency: quote.currency
     });
   }
 
@@ -267,8 +259,8 @@
     var code = VipKadLocale.getLang();
     var rows = [
       [VipKadCatalog.planName(quote, code), quoteLabel(quote, code)],
-      [VipKadCatalog.label(code, "setup_fee"), quote.setupText],
-      [VipKadCatalog.label(code, quote.billing === "yearly" ? "recurring_yearly" : "recurring_monthly"), quote.recurringText],
+      [VipKadCatalog.label(code, "first_invoice"), quote.firstYearText],
+      [VipKadCatalog.label(code, "renewal"), quote.renewalText],
       [t("summary_paid"), paid ? t("summary_paid") : t("summary_unpaid")],
       [t("shop_name"), valueOf("shop-name")],
       [t("category"), valueOf("category") === "other" ? valueOf("category-other") : categoryLabel()],
@@ -313,8 +305,7 @@
 
   function quoteLabel(quote, code) {
     var name = VipKadCatalog.planName(quote, code);
-    if (quote.early) name += " · " + VipKadCatalog.label(code, quote.tier === "starter" ? "plan_starter" : "plan_standard");
-    name += " · " + (quote.billing === "monthly" ? t("bill_monthly_long") : t("bill_yearly_long"));
+    name += " · " + VipKadCatalog.label(code, "first_year");
     name += " · " + quote.currency;
     return name;
   }
@@ -530,13 +521,9 @@
       uiLanguage: VipKadLocale.getLang(),
       order: {
         plan: quote.plan,
-        tier: quote.tier,
-        early: quote.early,
-        billing: quote.billing,
         currency: quote.currency,
-        setup: quote.setupText,
-        recurring: quote.recurringText,
-        firstInvoice: quote.firstText,
+        firstYear: quote.firstYearText,
+        renewal: quote.renewalText,
         paid: paid
       },
       business: {
@@ -571,8 +558,8 @@
   function summaryText(brief) {
     var lines = [
       "VipKad shop brief " + brief.reference,
-      "Plan: " + brief.order.plan + (brief.order.early ? " (" + brief.order.tier + ")" : "") + " / " + brief.order.billing + " / " + brief.order.currency,
-      "Setup: " + brief.order.setup + " · Recurring: " + brief.order.recurring + " · Paid: " + (brief.order.paid ? "yes" : "not yet"),
+      "Plan: " + brief.order.plan + " / " + brief.order.currency,
+      "First year: " + brief.order.firstYear + " · Renewal: " + brief.order.renewal + " · Paid: " + (brief.order.paid ? "yes" : "not yet"),
       "Shop: " + brief.business.shopName,
       "Category: " + brief.business.categoryLabel,
       "Outlets: " + brief.business.outlets,
@@ -616,13 +603,11 @@
       address_hours: brief.business.addressHours,
       domain: brief.business.domain,
       plan: brief.order.plan,
-      tier: brief.order.tier,
-      billing: brief.order.billing,
       currency: brief.order.currency,
-      early_bird: brief.order.early ? "yes" : "no",
+      early_bird: "no",
       paid: brief.order.paid ? "yes" : "no",
-      setup_fee: brief.order.setup,
-      recurring_fee: brief.order.recurring,
+      first_year: brief.order.firstYear,
+      renewal: brief.order.renewal,
       primary_color: brief.brand.primaryColor,
       logo_filename: logo ? logo.name : "",
       hero_filename: hero ? hero.name : "",

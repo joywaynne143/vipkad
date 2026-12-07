@@ -464,6 +464,12 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); color: var(--green-deep); }
 .plan li { padding-left: 18px; position: relative; font-size: 0.92rem; color: var(--ink-soft); }
 .plan li::before { content: "✓"; position: absolute; left: 0; color: var(--gold-deep); font-weight: 800; }
 .plan .btn { margin-top: auto; }
+.plan .price-note {
+  margin: -4px 0 6px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.plan.featured .price-note { color: rgba(255,250,242,0.82); }
 .pricing-note { text-align: center; color: var(--muted); font-size: 0.88rem; margin-top: 18px; }
 
 /* FAQ */
@@ -518,6 +524,9 @@ footer {
   .nav-links, .header .btn-wa-desktop, .header .btn-desktop { display: none; }
   .hero-grid, .demo-shell, .showcase, .plans, .grid-6 { grid-template-columns: 1fr; }
   .plan.featured { transform: none; }
+  .plans { gap: 14px; }
+  .plan { padding: 20px 18px 18px; }
+  .plan .price { font-size: 2rem; }
   .hero { padding-top: 28px; }
   .stage { min-height: 340px; margin-top: 10px; }
   .sticky-wa { display: block; }

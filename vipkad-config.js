@@ -17,21 +17,21 @@ window.VIPKAD_CONFIG = {
   /**
    * Prices are the single source of truth for the homepage, the order
    * page, the setup summary, and the chat assistant.
-   * earlySetup replaces the plan setup fee for the first 3–5 shops.
-   * The monthly / yearly fee still follows Starter or Standard.
+   * firstYear is the all-in price for year 1, including setup.
+   * renewal is the yearly price from year 2 onward.
    */
   pricing: {
     MYR: {
       symbol: "RM",
-      starter: { setup: 499, monthly: 59, yearly: 599 },
-      standard: { setup: 899, monthly: 99, yearly: 999 },
-      earlySetup: 299
+      starter: { firstYear: 299, renewal: 249 },
+      standard: { firstYear: 599, renewal: 399 },
+      premium: { firstYear: 899, renewal: 599 }
     },
     SGD: {
       symbol: "S$",
-      starter: { setup: 149, monthly: 19, yearly: 189 },
-      standard: { setup: 269, monthly: 29, yearly: 299 },
-      earlySetup: 99
+      starter: { firstYear: 99, renewal: 79 },
+      standard: { firstYear: 199, renewal: 129 },
+      premium: { firstYear: 299, renewal: 189 }
     }
   },
 
@@ -41,11 +41,11 @@ window.VIPKAD_CONFIG = {
    * and continues straight into onboarding.
    *
    * A URL may include tokens, replaced at click time:
-   *   {plan} {tier} {billing} {currency} {lang} {early}
+   *   {plan} {tier} {currency} {lang}
    *
    * Success redirect to paste into Stripe or HitPay
    * (swap the tokens for the link you created):
-   *   https://vipkad.com/setup.html?plan={plan}&tier={tier}&billing={billing}&currency={currency}&lang={lang}&early={early}&paid=1
+   *   https://vipkad.com/setup.html?plan={plan}&currency={currency}&lang={lang}&paid=1
    *
    * Examples:
    *   "https://buy.stripe.com/test_..."
@@ -53,24 +53,9 @@ window.VIPKAD_CONFIG = {
    */
   payments: {
     links: {
-      starter: {
-        monthly: { MYR: "", SGD: "" },
-        yearly: { MYR: "", SGD: "" }
-      },
-      standard: {
-        monthly: { MYR: "", SGD: "" },
-        yearly: { MYR: "", SGD: "" }
-      },
-      early: {
-        starter: {
-          monthly: { MYR: "", SGD: "" },
-          yearly: { MYR: "", SGD: "" }
-        },
-        standard: {
-          monthly: { MYR: "", SGD: "" },
-          yearly: { MYR: "", SGD: "" }
-        }
-      }
+      starter: { MYR: "", SGD: "" },
+      standard: { MYR: "", SGD: "" },
+      premium: { MYR: "", SGD: "" }
     }
   },
 

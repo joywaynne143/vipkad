@@ -34,7 +34,7 @@ const I18N = {
     hero_sub: "专为餐厅、咖啡馆、马来与清真餐饮、美容美发店打造。不用下载 App，不用换收银系统，1 到 3 天就能上线。会员资料 100% 属于你，不会被第三方平台转手。",
     hero_cta_demo: "马上试用演示",
     hero_cta_wa: "WhatsApp 了解上线",
-    hero_trust: "已在新山和宫日料上线运行。前 3 到 5 家店享种子客户开通优惠。",
+    hero_trust: "已在新山和宫日料上线运行。",
     card_bronze: "铜卡",
     card_black: "黑金卡",
     card_member: "会员",
@@ -91,31 +91,32 @@ const I18N = {
     showcase_place: "Johor Bahru, Malaysia",
     showcase_note: "铜卡 / 黑金卡 · 中英双语 · 店内扫码登记",
     pricing_kicker: "清楚、好开口的价格",
-    pricing_title: "给中小店准备的起步方案",
-    pricing_sub: "比市面上常见的会员平台更轻、更好上手。价格可按马来西亚（令吉）或新加坡（新元）查看。",
-    bill_monthly: "月付",
-    bill_yearly: "年付更省",
+    pricing_title: "三种配套，第一年一次付清",
+    pricing_sub: "价格已包含开通和第一年使用。可按马来西亚（令吉）或新加坡（新元）查看。",
     plan_starter: "入门版",
     plan_starter_for: "适合想先试试看的小店",
     plan_standard: "标准版",
     plan_standard_for: "餐厅、咖啡馆、美容美发店主推",
-    plan_early: "种子客户",
-    plan_early_for: "前 3 到 5 家店",
+    plan_premium: "专业版",
+    plan_premium_for: "会员多、要优先跟进的店",
     rec: "最受欢迎",
     f_starter_1: "换上店铺 logo 与品牌色",
     f_starter_2: "中、英、马来语登记页",
     f_starter_3: "店内专属 QR 码",
     f_starter_4: "单据上传与手机审批后台",
     f_starter_5: "日常托管与维护",
+    f_starter_6: "一个会员级别",
+    f_starter_7: "最多 200 位会员",
     f_standard_1: "包含入门版全部功能",
-    f_standard_2: "绑定店铺专属网址",
-    f_standard_3: "多级别会员规则（如铜卡 / 黑卡）",
-    f_standard_4: "可随时更换 QR 暗码，防止外泄",
-    f_standard_5: "每月 1 到 2 次规则或文案微调",
-    f_early_1: "开通费优惠，换取真实使用反馈",
-    f_early_2: "可作为成功案例介绍给下一家店（需你同意）",
-    f_early_3: "优先排期上线",
-    f_early_4: "功能按入门或标准版选择",
+    f_standard_2: "多级别会员规则（如铜卡 / 黑金卡）",
+    f_standard_3: "最多 1,000 位会员",
+    f_standard_4: "店铺专属会员网址",
+    f_standard_5: "可随时更换 QR 暗码，防止外泄",
+    f_standard_6: "每月 1 到 2 次规则或文案微调",
+    f_premium_1: "包含标准版全部功能",
+    f_premium_2: "会员人数不限",
+    f_premium_3: "每月最多 4 次规则或文案微调",
+    f_premium_4: "优先排期上线，当天回复",
     pricing_note: "价格为起步建议价，不含 SST / GST。正式合同条款以沟通确认为准。我们不会把你的会员资料拿到别的平台去卖。",
     faq_kicker: "老板常问",
     faq_title: "常见问题",
@@ -129,8 +130,8 @@ const I18N = {
     a4: "只有到店扫码才能填表，申请时要上传收据照片，最后由老板在手机上点一下才生效。",
     q5: "支持马来语吗？适合马来与清真餐饮吗？",
     a5: "支持。顾客端和介绍页都有中文、英语和马来语（Bahasa Melayu）。很适合马来西亚以马来顾客为主的餐厅、咖啡馆，以及新山、吉隆坡和新加坡的各类中小店。",
-    q6: "多久能上线？种子优惠怎么算？",
-    a6: "一般 1 到 3 天。前 3 到 5 家店可享更低开通费，之后按你选择的入门版或标准版计算月费或年费。",
+    q6: "多久能上线？怎么收费？",
+    a6: "一般 1 到 3 天。三个配套第一年一次付清（含开通）：入门版、标准版、专业版。第二年按续费价续约。",
     final_title: "把会员留在自己店里，从这一周开始",
     final_sub: "可以先试用上面的演示，也可以直接自助下单：选好方案后上传店名、logo、品牌色和会员规则。我们会在 1 到 3 天内做成能在店里扫码用的版本。",
     final_btn: "WhatsApp 告诉我店名，帮我估价上线",
@@ -160,7 +161,7 @@ const I18N = {
     hero_sub: "Built for restaurants, cafés, Malay and Halal F&B, salons and retailers. No app download, no POS replacement, live in 1–3 days. Customer data stays 100% yours — not locked inside a third-party platform that could be sold.",
     hero_cta_demo: "Try the live demo",
     hero_cta_wa: "WhatsApp to go live",
-    hero_trust: "Already running at Nagomiya Japanese Cuisine in Johor Bahru. The first 3–5 shops get founding-customer setup pricing.",
+    hero_trust: "Already running at Nagomiya Japanese Cuisine in Johor Bahru.",
     card_bronze: "Bronze",
     card_black: "Black Card",
     card_member: "Member",
@@ -217,31 +218,32 @@ const I18N = {
     showcase_place: "Johor Bahru, Malaysia",
     showcase_note: "Bronze / Black Card · Chinese & English · In-store QR sign-up",
     pricing_kicker: "Straightforward pricing",
-    pricing_title: "Starter plans for independent shops",
-    pricing_sub: "Lighter and easier to start than typical shared loyalty platforms. View prices in Malaysian Ringgit or Singapore Dollars.",
-    bill_monthly: "Monthly",
-    bill_yearly: "Yearly, save more",
+    pricing_title: "Three plans, first year paid in full",
+    pricing_sub: "The first-year price includes setup and a full year of use. View prices in Malaysian Ringgit or Singapore Dollars.",
     plan_starter: "Starter",
     plan_starter_for: "For shops that want to try it first",
     plan_standard: "Standard",
     plan_standard_for: "Best for restaurants, cafés and salons",
-    plan_early: "Founding shops",
-    plan_early_for: "First 3–5 shops",
+    plan_premium: "Premium",
+    plan_premium_for: "For shops with more members that want priority support",
     rec: "Most popular",
     f_starter_1: "Your shop logo and brand colours",
     f_starter_2: "Chinese, English and Bahasa Melayu sign-up",
     f_starter_3: "In-store QR code",
     f_starter_4: "Receipt upload and phone approval admin",
     f_starter_5: "Hosting and day-to-day upkeep",
+    f_starter_6: "One membership tier",
+    f_starter_7: "Up to 200 members",
     f_standard_1: "Everything in Starter",
-    f_standard_2: "Your own membership web address",
-    f_standard_3: "Multi-tier rules (e.g. Bronze / Black Card)",
-    f_standard_4: "QR access key you can rotate if it leaks",
-    f_standard_5: "1–2 copy or rule tweaks each month",
-    f_early_1: "Lower setup fee, in exchange for candid feedback",
-    f_early_2: "We may mention your shop as a case study (only with your OK)",
-    f_early_3: "Priority go-live scheduling",
-    f_early_4: "Choose Starter or Standard features",
+    f_standard_2: "Multi-tier rules (e.g. Bronze / Black Card)",
+    f_standard_3: "Up to 1,000 members",
+    f_standard_4: "Your own membership web address",
+    f_standard_5: "QR access key you can rotate if it leaks",
+    f_standard_6: "1–2 copy or rule tweaks each month",
+    f_premium_1: "Everything in Standard",
+    f_premium_2: "Unlimited members",
+    f_premium_3: "Up to 4 copy or rule tweaks each month",
+    f_premium_4: "Priority go-live and same-day replies",
     pricing_note: "Introductory pricing, excluding SST / GST. Final terms are confirmed in writing. We do not sell or move your member data to other platforms.",
     faq_kicker: "Owners ask",
     faq_title: "Frequently asked questions",
@@ -255,8 +257,8 @@ const I18N = {
     a4: "Only the in-store QR opens the form, a receipt photo is required, and membership starts only after you approve it on your phone.",
     q5: "Is Bahasa Melayu supported? Does it suit Malay and Halal F&B?",
     a5: "Yes. The guest page and this site are in Chinese, English and Bahasa Melayu — a natural fit for Malay-majority restaurants and cafés in Malaysia, as well as shops in JB, KL and Singapore.",
-    q6: "How fast can we go live, and what is the founding offer?",
-    a6: "Usually 1–3 days. The first 3–5 shops get a lower setup fee, then monthly or yearly billing on the Starter or Standard plan you choose.",
+    q6: "How fast can we go live, and how does pricing work?",
+    a6: "Usually 1–3 days. There are three plans, each paid in full for the first year, including setup: Starter, Standard and Premium. From year 2 you renew at the renewal price.",
     final_title: "Keep your members in your own shop, starting this week",
     final_sub: "Try the demo above, or order directly: pick a plan, then upload your shop name, logo, colours and membership rules. We turn that into an in-store version in 1–3 days.",
     final_btn: "WhatsApp your shop name and get a go-live quote",
@@ -286,7 +288,7 @@ const I18N = {
     hero_sub: "Untuk restoran, kafe, premis F&B Melayu dan Halal, salun dan runcit. Tak perlu muat turun app, tak perlu tukar sistem POS, boleh naik talian dalam 1–3 hari. Data pelanggan milik anda 100% — bukan terkunci dalam platform pihak ketiga yang boleh dijual sewaktu-waktu.",
     hero_cta_demo: "Cuba demo sekarang",
     hero_cta_wa: "WhatsApp untuk mula",
-    hero_trust: "Sudah berjalan di Nagomiya Japanese Cuisine, Johor Bahru. 3–5 kedai pertama dapat harga pemasangan rakan niaga awal.",
+    hero_trust: "Sudah berjalan di Nagomiya Japanese Cuisine, Johor Bahru.",
     card_bronze: "Kad Gangsa",
     card_black: "Kad Hitam",
     card_member: "Ahli",
@@ -343,31 +345,32 @@ const I18N = {
     showcase_place: "Johor Bahru, Malaysia",
     showcase_note: "Kad Gangsa / Kad Hitam · Cina & Inggeris · Daftar imbas QR di kedai",
     pricing_kicker: "Harga yang mudah dijelaskan",
-    pricing_title: "Pelan permulaan untuk kedai kecil dan sederhana",
-    pricing_sub: "Lebih ringan dan mudah bermula berbanding platform keahlian kongsi yang biasa. Lihat harga dalam Ringgit Malaysia atau Dolar Singapura.",
-    bill_monthly: "Bulanan",
-    bill_yearly: "Tahunan, lebih jimat",
+    pricing_title: "Tiga pelan, tahun pertama dibayar sekali gus",
+    pricing_sub: "Harga tahun pertama merangkumi pemasangan dan penggunaan setahun. Lihat harga dalam Ringgit Malaysia atau Dolar Singapura.",
     plan_starter: "Asas",
     plan_starter_for: "Sesuai untuk kedai yang mahu cuba dulu",
     plan_standard: "Standard",
     plan_standard_for: "Pilihan utama untuk restoran, kafe dan salun",
-    plan_early: "Rakan niaga awal",
-    plan_early_for: "3–5 kedai pertama",
+    plan_premium: "Premium",
+    plan_premium_for: "Untuk kedai dengan lebih ramai ahli yang mahu sokongan diutamakan",
     rec: "Paling popular",
     f_starter_1: "Logo dan warna jenama kedai anda",
     f_starter_2: "Halaman daftar Bahasa Melayu, Inggeris dan Cina",
     f_starter_3: "Kod QR khas di kedai",
     f_starter_4: "Muat naik resit dan panel lulus di telefon",
     f_starter_5: "Hos dan penyelenggaraan harian",
+    f_starter_6: "Satu peringkat keahlian",
+    f_starter_7: "Sehingga 200 ahli",
     f_standard_1: "Semua dalam pelan Asas",
-    f_standard_2: "Alamat web keahlian jenama anda sendiri",
-    f_standard_3: "Peraturan pelbagai peringkat (contoh Kad Gangsa / Kad Hitam)",
-    f_standard_4: "Kod QR boleh ditukar jika bocor",
-    f_standard_5: "1–2 pindaan peraturan atau teks setiap bulan",
-    f_early_1: "Caj pemasangan lebih rendah, sebagai ganti maklum balas jujur",
-    f_early_2: "Kedai anda boleh dijadikan contoh kejayaan (hanya dengan kebenaran anda)",
-    f_early_3: "Giliran naik talian diutamakan",
-    f_early_4: "Pilih ciri pelan Asas atau Standard",
+    f_standard_2: "Peraturan pelbagai peringkat (contoh Kad Gangsa / Kad Hitam)",
+    f_standard_3: "Sehingga 1,000 ahli",
+    f_standard_4: "Alamat web keahlian jenama anda sendiri",
+    f_standard_5: "Kod QR boleh ditukar jika bocor",
+    f_standard_6: "1–2 pindaan peraturan atau teks setiap bulan",
+    f_premium_1: "Semua dalam pelan Standard",
+    f_premium_2: "Bilangan ahli tidak terhad",
+    f_premium_3: "Sehingga 4 pindaan peraturan atau teks setiap bulan",
+    f_premium_4: "Giliran naik talian diutamakan, balasan pada hari yang sama",
     pricing_note: "Harga permulaan, tidak termasuk SST / GST. Terma muktamad disahkan secara bertulis. Kami tidak menjual atau memindahkan data ahli anda ke platform lain.",
     faq_kicker: "Soalan pemilik kedai",
     faq_title: "Soalan lazim",
@@ -381,8 +384,8 @@ const I18N = {
     a4: "Hanya QR di kedai yang buka borang, gambar resit diperlukan, dan keahlian hanya aktif selepas anda luluskan di telefon.",
     q5: "Ada Bahasa Melayu? Sesuai ke untuk F&B Melayu dan Halal?",
     a5: "Ada. Halaman pelanggan dan laman ini dalam Bahasa Melayu, Inggeris dan Cina — sesuai untuk restoran dan kafe Melayu di Malaysia, serta kedai di JB, KL dan Singapura.",
-    q6: "Berapa lama nak naik talian, dan apa tawaran rakan niaga awal?",
-    a6: "Biasanya 1–3 hari. 3–5 kedai pertama dapat caj pemasangan yang lebih rendah, kemudian yuran bulanan atau tahunan mengikut pelan Asas atau Standard yang anda pilih.",
+    q6: "Berapa lama nak naik talian, dan bagaimana caj dikenakan?",
+    a6: "Biasanya 1–3 hari. Ada tiga pelan, setiap satu dibayar sekali gus untuk tahun pertama, termasuk pemasangan: Asas, Standard dan Premium. Dari tahun ke-2, anda memperbaharui pada harga pembaharuan.",
     final_title: "Simpan ahli dalam kedai anda sendiri, mula minggu ini",
     final_sub: "Cuba demo di atas, atau pesan terus: pilih pelan, kemudian muat naik nama kedai, logo, warna dan peraturan keahlian. Kami siapkan versi untuk imbas di kedai dalam 1–3 hari.",
     final_btn: "WhatsApp nama kedai untuk dapatkan sebut harga",
@@ -398,7 +401,6 @@ const I18N = {
 const state = {
   lang: "zh",
   currency: "MYR",
-  billing: "yearly",
   view: "customer",
   submitted: false,
   apps: [],
@@ -449,17 +451,14 @@ function updateOrderLinks() {
     const plan = anchor.getAttribute("data-order");
     anchor.href = VipKadCatalog.orderHref(plan ? {
       plan: plan,
-      billing: state.billing,
       currency: state.currency
     } : {
-      billing: state.billing,
       currency: state.currency
     });
   });
   document.querySelectorAll("[data-setup]").forEach((anchor) => {
     anchor.href = VipKadCatalog.setupHref({
       plan: anchor.getAttribute("data-setup") || "standard",
-      billing: state.billing,
       currency: state.currency
     }, { paid: false });
   });
@@ -467,37 +466,17 @@ function updateOrderLinks() {
 
 function renderPrices() {
   if (!window.VipKadCatalog) return;
-  const cycle = state.billing;
   const lang = state.lang;
-  const perKey = cycle === "monthly" ? "per_monthly" : "per_yearly";
-  ["starter", "standard"].forEach((plan) => {
-    const quote = VipKadCatalog.quote({ plan: plan, billing: cycle, currency: state.currency });
+  VipKadCatalog.plans().forEach((plan) => {
+    const quote = VipKadCatalog.quote({ plan: plan, currency: state.currency });
     const priceEl = document.getElementById("price-" + plan);
-    const perEl = document.getElementById("per-" + plan);
+    const termEl = document.getElementById("term-" + plan);
     const setupEl = document.getElementById("setup-" + plan);
-    if (priceEl) priceEl.textContent = quote.recurringText;
-    if (perEl) perEl.textContent = VipKadCatalog.label(lang, perKey);
-    if (setupEl) {
-      setupEl.textContent = VipKadCatalog.label(lang, "setup_fee") + " " + quote.setupText +
-        (cycle === "yearly" ? " · " + VipKadCatalog.label(lang, "year_hint") : "");
-    }
+    if (priceEl) priceEl.textContent = quote.firstYearText;
+    if (termEl) termEl.textContent = VipKadCatalog.label(lang, "first_year");
+    if (setupEl) setupEl.textContent = VipKadCatalog.label(lang, "renewal") + " " + quote.renewalText;
   });
-  const early = VipKadCatalog.quote({ plan: "early", tier: "standard", billing: cycle, currency: state.currency, early: true });
-  const earlySetup = document.getElementById("setup-early");
-  const earlyPrice = document.getElementById("price-early");
-  const earlyPer = document.getElementById("per-early");
-  if (earlyPrice) earlyPrice.textContent = early.setupText;
-  if (earlyPer) earlyPer.textContent = "";
-  if (earlySetup) earlySetup.textContent = VipKadCatalog.label(lang, "setup_fee") + " · " + VipKadCatalog.label(lang, "then_plan");
   updateOrderLinks();
-}
-
-function setBilling(cycle) {
-  state.billing = cycle;
-  document.querySelectorAll(".bill-btn").forEach((btn) => {
-    btn.setAttribute("aria-pressed", String(btn.dataset.bill === cycle));
-  });
-  renderPrices();
 }
 
 function setView(view) {
@@ -606,7 +585,6 @@ function boot() {
   resetApps();
   applyLang();
   applyCurrency();
-  setBilling(state.billing);
   setView("customer");
   showCustomerForm(true);
 
@@ -623,9 +601,6 @@ function boot() {
       VipKadLocale.setCurrency(state.currency);
       applyCurrency();
     });
-  });
-  document.querySelectorAll(".bill-btn").forEach((btn) => {
-    btn.addEventListener("click", () => setBilling(btn.dataset.bill));
   });
   document.querySelectorAll(".view-btn").forEach((btn) => {
     btn.addEventListener("click", () => setView(btn.dataset.view));

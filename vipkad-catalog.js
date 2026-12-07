@@ -1,25 +1,22 @@
 /**
  * Plan math, payment-link lookup, and the short labels shared by
- * the homepage, order page, setup page, and chat assistant.
+ * the homepage, the order page, the setup page, and the chat assistant.
  */
 (function (global) {
   "use strict";
+
+  var PLANS = ["starter", "standard", "premium"];
 
   var LABELS = {
     zh: {
       plan_starter: "入门版",
       plan_standard: "标准版",
-      plan_early: "种子客户",
-      per_monthly: "/月",
-      per_yearly: "/年",
-      setup_fee: "开通费",
-      recurring_monthly: "月费",
-      recurring_yearly: "年费",
-      first_invoice: "若一并支付",
-      early_was: "原开通费",
-      year_hint: "年付相当于送约 2 个月",
-      then_plan: "其后按所选方案计",
-      yearly_equiv: "年付折合每月约",
+      plan_premium: "专业版",
+      first_year: "第一年，含开通",
+      renewal: "第二年起每年",
+      first_invoice: "第一年应付",
+      yearly_equiv: "折合每月约",
+      per_month: "/月",
       sst: "价格不含 SST / GST。",
       currency_MYR: "马来西亚（RM）",
       currency_SGD: "新加坡（S$）"
@@ -27,17 +24,12 @@
     en: {
       plan_starter: "Starter",
       plan_standard: "Standard",
-      plan_early: "Founding early-bird",
-      per_monthly: "/mo",
-      per_yearly: "/yr",
-      setup_fee: "Setup fee",
-      recurring_monthly: "Monthly fee",
-      recurring_yearly: "Yearly fee",
-      first_invoice: "If paid together",
-      early_was: "Regular setup",
-      year_hint: "Annual billing saves about 2 months",
-      then_plan: "Then billed on your chosen plan",
-      yearly_equiv: "Yearly works out to about",
+      plan_premium: "Premium",
+      first_year: "First year, including setup",
+      renewal: "Then each year from year 2",
+      first_invoice: "First-year total",
+      yearly_equiv: "Works out to about",
+      per_month: "/mo",
       sst: "Prices exclude SST / GST.",
       currency_MYR: "Malaysia (RM)",
       currency_SGD: "Singapore (S$)"
@@ -45,17 +37,12 @@
     ms: {
       plan_starter: "Asas",
       plan_standard: "Standard",
-      plan_early: "Rakan niaga awal",
-      per_monthly: "/bulan",
-      per_yearly: "/tahun",
-      setup_fee: "Caj pemasangan",
-      recurring_monthly: "Yuran bulanan",
-      recurring_yearly: "Yuran tahunan",
-      first_invoice: "Jika dibayar sekali",
-      early_was: "Caj pemasangan biasa",
-      year_hint: "Bayaran tahunan jimat lebih kurang 2 bulan",
-      then_plan: "Kemudian mengikut pelan yang dipilih",
-      yearly_equiv: "Tahunan bersamaan lebih kurang",
+      plan_premium: "Premium",
+      first_year: "Tahun pertama, termasuk pemasangan",
+      renewal: "Kemudian setiap tahun dari tahun ke-2",
+      first_invoice: "Jumlah tahun pertama",
+      yearly_equiv: "Bersamaan lebih kurang",
+      per_month: "/bulan",
       sst: "Harga tidak termasuk SST / GST.",
       currency_MYR: "Malaysia (RM)",
       currency_SGD: "Singapura (S$)"
@@ -84,56 +71,48 @@
     return table.symbol + " " + text;
   }
 
+  function isPlan(name) {
+    return PLANS.indexOf(name) !== -1;
+  }
+
   function normalizeSelection(input) {
     var source = input || {};
     var currency = (global.VipKadLocale && global.VipKadLocale.normalizeCurrency(source.currency)) ||
       (global.VipKadLocale ? global.VipKadLocale.getCurrency() : "MYR");
     if (!cfg().pricing[currency]) currency = "MYR";
-    var billing = source.billing === "monthly" ? "monthly" : "yearly";
-    var rawPlan = String(source.plan || "").toLowerCase();
-    var earlyFlag = source.early === true || source.early === 1 || source.early === "1" || source.early === "true";
-    var early = earlyFlag || rawPlan === "early" || rawPlan === "earlybird" || rawPlan === "early-bird" || rawPlan === "founding";
-    var tier = source.tier === "starter" || source.tier === "standard" ? source.tier : "";
+    var rawPlan = String(source.plan || source.tier || "").toLowerCase();
     var plan;
-    if (early) {
-      plan = "early";
-      if (tier !== "starter" && tier !== "standard") {
-        tier = rawPlan === "starter" ? "starter" : "standard";
-      }
-    } else if (rawPlan === "starter" || rawPlan === "standard") {
+    if (isPlan(rawPlan)) {
       plan = rawPlan;
-      tier = rawPlan;
+    } else if (rawPlan === "early" || rawPlan === "earlybird" || rawPlan === "early-bird" || rawPlan === "founding") {
+      // Old seed-offer links now open the recommended Standard plan.
+      plan = "standard";
     } else {
       plan = "standard";
-      tier = "standard";
     }
-    return { plan: plan, tier: tier, early: early, billing: billing, currency: currency };
+    return { plan: plan, tier: plan, currency: currency, billing: "yearly", early: false };
   }
 
   function quote(input) {
     var sel = normalizeSelection(input);
     var table = cfg().pricing[sel.currency];
-    var tierPrice = table[sel.tier];
-    var setupAmount = sel.early ? table.earlySetup : tierPrice.setup;
-    var recurringAmount = tierPrice[sel.billing];
+    var price = table[sel.plan];
+    var firstYearAmount = price.firstYear;
+    var renewalAmount = price.renewal;
     return {
       plan: sel.plan,
-      tier: sel.tier,
-      early: sel.early,
-      billing: sel.billing,
+      tier: sel.plan,
+      early: false,
+      billing: "yearly",
       currency: sel.currency,
       symbol: table.symbol,
-      setupAmount: setupAmount,
-      recurringAmount: recurringAmount,
-      firstAmount: setupAmount + recurringAmount,
-      monthlyAmount: tierPrice.monthly,
-      yearlyAmount: tierPrice.yearly,
-      listSetupAmount: tierPrice.setup,
-      setupText: formatMoney(sel.currency, setupAmount),
-      recurringText: formatMoney(sel.currency, recurringAmount),
-      firstText: formatMoney(sel.currency, setupAmount + recurringAmount),
-      listSetupText: formatMoney(sel.currency, tierPrice.setup),
-      perMonthText: formatMoney(sel.currency, sel.billing === "yearly" ? tierPrice.yearly / 12 : tierPrice.monthly)
+      firstYearAmount: firstYearAmount,
+      renewalAmount: renewalAmount,
+      firstAmount: firstYearAmount,
+      firstYearText: formatMoney(sel.currency, firstYearAmount),
+      renewalText: formatMoney(sel.currency, renewalAmount),
+      firstText: formatMoney(sel.currency, firstYearAmount),
+      perMonthText: formatMoney(sel.currency, Math.round(firstYearAmount / 12))
     };
   }
 
@@ -141,31 +120,25 @@
     var out = {};
     ["MYR", "SGD"].forEach(function (currency) {
       var table = cfg().pricing[currency];
-      out[currency] = {
-        starter: {
-          setup: formatMoney(currency, table.starter.setup),
-          monthly: formatMoney(currency, table.starter.monthly),
-          yearly: formatMoney(currency, table.starter.yearly)
-        },
-        standard: {
-          setup: formatMoney(currency, table.standard.setup),
-          monthly: formatMoney(currency, table.standard.monthly),
-          yearly: formatMoney(currency, table.standard.yearly)
-        },
-        earlySetup: formatMoney(currency, table.earlySetup)
-      };
+      out[currency] = {};
+      PLANS.forEach(function (plan) {
+        out[currency][plan] = {
+          firstYear: formatMoney(currency, table[plan].firstYear),
+          renewal: formatMoney(currency, table[plan].renewal)
+        };
+      });
     });
     return out;
   }
 
   function applyTokens(url, sel, code) {
     return String(url)
-      .replaceAll("{plan}", sel.early ? "early" : sel.tier)
-      .replaceAll("{tier}", sel.tier)
-      .replaceAll("{billing}", sel.billing)
+      .replaceAll("{plan}", sel.plan)
+      .replaceAll("{tier}", sel.plan)
+      .replaceAll("{billing}", "yearly")
       .replaceAll("{currency}", sel.currency)
       .replaceAll("{lang}", code || lang())
-      .replaceAll("{early}", sel.early ? "1" : "0");
+      .replaceAll("{early}", "0");
   }
 
   function safeHttps(url) {
@@ -179,11 +152,18 @@
     }
   }
 
+  function lookupLink(links, plan, currency) {
+    var node = links && links[plan];
+    if (!node) return "";
+    if (typeof node[currency] === "string") return node[currency];
+    if (node.yearly && typeof node.yearly[currency] === "string") return node.yearly[currency];
+    return "";
+  }
+
   function paymentLink(selection) {
     var sel = normalizeSelection(selection);
     var links = (cfg().payments && cfg().payments.links) || {};
-    var node = sel.early ? (links.early && links.early[sel.tier]) : links[sel.tier];
-    var raw = node && node[sel.billing] && node[sel.billing][sel.currency];
+    var raw = lookupLink(links, sel.plan, sel.currency);
     if (raw == null || !String(raw).trim()) return "";
     return safeHttps(applyTokens(String(raw).trim(), sel, lang()));
   }
@@ -192,19 +172,14 @@
     var source = partial || {};
     var currency = (global.VipKadLocale && global.VipKadLocale.normalizeCurrency(source.currency)) ||
       (global.VipKadLocale ? global.VipKadLocale.getCurrency() : "MYR");
-    var billing = source.billing === "monthly" ? "monthly" : (source.billing === "yearly" ? "yearly" : "yearly");
     var params = new URLSearchParams({
       lang: lang(),
-      currency: currency || "MYR",
-      billing: billing
+      currency: currency || "MYR"
     });
     if (source.plan) {
       var sel = normalizeSelection(source);
-      params.set("plan", sel.early ? "early" : sel.tier);
-      params.set("tier", sel.tier);
-      params.set("billing", sel.billing);
+      params.set("plan", sel.plan);
       params.set("currency", sel.currency);
-      if (sel.early) params.set("early", "1");
     }
     return "./order.html?" + params.toString();
   }
@@ -215,20 +190,22 @@
     var params = new URLSearchParams({
       lang: lang(),
       currency: sel.currency,
-      billing: sel.billing,
-      plan: sel.early ? "early" : sel.tier,
-      tier: sel.tier,
+      plan: sel.plan,
       paid: paid ? "1" : "0"
     });
-    if (sel.early) params.set("early", "1");
     return "./setup.html?" + params.toString();
   }
 
   function planName(selection, code) {
     var sel = normalizeSelection(selection);
     var pack = code || lang();
-    if (sel.early) return label(pack, "plan_early");
-    return label(pack, sel.tier === "starter" ? "plan_starter" : "plan_standard");
+    if (sel.plan === "starter") return label(pack, "plan_starter");
+    if (sel.plan === "premium") return label(pack, "plan_premium");
+    return label(pack, "plan_standard");
+  }
+
+  function plans() {
+    return PLANS.slice();
   }
 
   global.VipKadCatalog = {
@@ -241,6 +218,7 @@
     orderHref: orderHref,
     setupHref: setupHref,
     safeHttps: safeHttps,
-    planName: planName
+    planName: planName,
+    plans: plans
   };
 })(window);
